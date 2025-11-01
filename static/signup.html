@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BudgetBuddy — Signup</title>
+  <link rel="stylesheet" href="styles.css?v=2" />
+  </head>
+  <body>
+    <main class="container">
+      <div class="auth-wrapper">
+        <div class="auth-card">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="auth-logo">B</div>
+            <div>
+              <h2>Create your account</h2>
+              <div class="muted">Get started with BudgetBuddy — free demo</div>
+            </div>
+          </div>
+
+          <form id="signup-form" style="margin-top:1.25rem">
+            <div class="form-group">
+              <label for="name">Full name</label>
+              <input type="text" id="name" required placeholder="Your full name" />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" required placeholder="you@example.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input type="password" id="password" required placeholder="Create a password" />
+            </div>
+
+            <div class="form-group">
+              <label for="confirm">Confirm Password</label>
+              <input type="password" id="confirm" required placeholder="Repeat your password" />
+            </div>
+
+            <div class="form-actions">
+              <button class="btn" type="submit">Create account</button>
+              <a href="login.html" style="margin-left:0.5rem;color:var(--accent);font-weight:600">Already have an account?</a>
+              <a href="index.html" style="margin-left:auto;color:var(--muted)">Back</a>
+            </div>
+
+            <p id="msg" class="form-note" style="color:#b91c1c"></p>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <script src="signup.js"></script>
+  </body>
+</html>

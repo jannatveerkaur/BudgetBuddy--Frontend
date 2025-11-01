@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BudgetBuddy — Reports</title>
+  <link rel="stylesheet" href="styles.css?v=2" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <div class="brand"><div class="logo">B</div><h1>BudgetBuddy</h1></div>
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="insights.html">Smart Budget Planner</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>Monthly Reports</h2>
+        <p class="muted">Generate a PDF report that contains monthly breakdown and a summary table.</p>
+        <div style="margin-top:1rem">
+          <label for="month">Select month:</label>
+          <input type="month" id="month" />
+          <button id="gen-pdf" class="btn" style="margin-left:0.5rem">Download PDF</button>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:1rem">
+        <h3>Preview</h3>
+        <div id="report-preview" class="muted">Select a month and click "Download PDF" to generate a report.</div>
+      </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="reports.js"></script>
+  </body>
+</html>

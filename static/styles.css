@@ -1,0 +1,285 @@
+:root{
+	/* New palette: clean off-white + warm coral primary and violet accent */
+	--bg: #fbfbff; /* soft off-white */
+	--panel: #ffffff; /* bright panels */
+	--muted: #6b7280; /* gray-500 for secondary text */
+	--text: #0f172a; /* very dark navy for high contrast */
+	--accent: #ff6b6b; /* warm coral primary */
+	--accent-2: #7c5cff; /* rich violet secondary */
+	--glass: rgba(255,255,255,0.7);
+	--card-shadow: 0 14px 40px rgba(15,23,42,0.06);
+	--radius-lg: 14px;
+	--radius-md: 10px;
+}
+
+/* Load a modern UI font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+/* subtle animated gradient background for the page */
+body::before{
+	content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0.28;
+	background: radial-gradient(800px 400px at 10% 10%, rgba(6,182,212,0.06), transparent 10%), radial-gradient(600px 300px at 90% 85%, rgba(99,102,241,0.04), transparent 10%);
+	transform: translateZ(0);
+}
+
+*{box-sizing:border-box}
+.app-font{font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial}
+html,body{height:100%;margin:0;font-family:var(--app-font, Inter),system-ui,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+
+/* Base typography and layout tweaks */
+html,body{height:100%;margin:0;font-family:var(--app-font, Inter),system-ui,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+
+.container{max-width:1180px;margin:0 auto;padding:1.25rem}
+
+/* Utility */
+.small{font-size:0.9rem}
+.lead{font-size:1.05rem;color:var(--muted)}
+
+/* Header */
+.site-header{background:linear-gradient(90deg, rgba(6,182,212,0.04), rgba(99,102,241,0.02));border-bottom:1px solid rgba(12,22,45,0.04);backdrop-filter:blur(4px)}
+.site-header .container{display:flex;align-items:center;justify-content:space-between;padding:1rem}
+.brand{display:flex;align-items:center;gap:0.85rem}
+.brand .logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1.05rem;box-shadow:0 6px 20px rgba(124,92,255,0.12)}
+.site-header h1{margin:0;font-size:1.125rem;letter-spacing:0.2px}
+.site-header nav{display:flex;align-items:center;gap:0.65rem}
+.site-header nav a{padding:0.5rem 0.75rem;border-radius:10px;color:var(--accent-2);text-decoration:none;font-weight:700;transition:var(--btn-transition)}
+.site-header nav a:hover{background:linear-gradient(90deg, rgba(124,92,255,0.06), rgba(255,107,107,0.03));color:var(--text);transform:translateY(-3px);box-shadow:0 10px 30px rgba(124,92,255,0.06)}
+
+/* active nav marker */
+.site-header nav a.active{background:linear-gradient(90deg, rgba(6,182,212,0.12), rgba(99,102,241,0.06));box-shadow:0 6px 18px rgba(6,182,212,0.06);color:#072029}
+
+.mobile-hide{display:inline}
+
+/* Card */
+.card{background:var(--panel);border-radius:var(--radius-lg);padding:1.25rem;box-shadow:var(--card-shadow);margin-bottom:1.2rem;border:1px solid rgba(12,22,45,0.03);transition:transform .22s,box-shadow .22s}
+
+/* lift on hover for cards */
+.card:hover{transform:translateY(-6px);box-shadow:0 28px 60px rgba(15,23,42,0.12)}
+.card{transition:transform .24s cubic-bezier(.2,.9,.3,1),box-shadow .24s}
+
+/* Stabilize chart canvas sizing to prevent layout shifts when Chart.js resizes */
+.card.chart-card{position:relative}
+.card.chart-card:hover{transform:none;box-shadow:var(--card-shadow)}
+.card.chart-card canvas{display:block;width:100% !important;height:260px !important;min-height:200px;max-height:360px}
+.card canvas{max-width:100%;}
+
+/* Planner specific styles */
+.planner-card{padding:1rem}
+.planner-grid{display:grid;grid-template-columns:1fr;gap:1rem}
+.planner-form{padding:0.5rem}
+.planner-output{padding:0.5rem}
+.input-row{display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:0.6rem}
+.input-group{flex:1;min-width:200px}
+.input-group label{display:block;font-weight:700;margin-bottom:0.35rem}
+.input-group input{width:100%;padding:0.75rem 1rem;border-radius:10px;border:1px solid rgba(15,23,42,0.06);background:transparent;font-size:1rem}
+.form-actions .btn{padding:0.6rem 1rem;border-radius:10px}
+
+.btn-secondary{background:transparent;color:var(--accent);border:1px solid rgba(37,99,235,0.12);font-weight:700}
+
+.plan-results{margin-top:0.5rem}
+.plan-results table{width:100%;border-collapse:collapse;margin-top:0.5rem}
+.plan-results th,.plan-results td{padding:10px;border-bottom:1px solid rgba(12,22,45,0.04)}
+.plan-results th{background:linear-gradient(90deg, rgba(124,92,255,0.03), rgba(255,107,107,0.02));text-align:left;color:var(--text)}
+.plan-results tr:hover td{background:linear-gradient(90deg, rgba(37,99,235,0.02), transparent)}
+.tip-box{background:linear-gradient(90deg, rgba(124,92,255,0.03), rgba(255,107,107,0.02));padding:0.95rem;border-radius:12px;margin-top:0.5rem}
+
+/* small animated highlight for important stats */
+.pulse{animation: pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,99,235,0.06)}50%{box-shadow:0 0 0 8px rgba(37,99,235,0.02)}100%{box-shadow:0 0 0 0 rgba(37,99,235,0.00)}}
+
+@media(min-width:900px){
+	.planner-grid{grid-template-columns:44% 56%;align-items:start}
+	.planner-form{border-right:1px solid rgba(15,23,42,0.03);padding-right:1rem}
+	.planner-output{padding-left:1rem}
+}
+
+/* Hero refinements */
+.hero{display:block}
+.hero .tagline{color:var(--muted);font-size:1.02rem;margin-top:0.25rem}
+.cta-group{display:flex;gap:0.6rem;align-items:center}
+.cta-group .btn{padding:0.65rem 1.05rem;border-radius:12px}
+.cta-group .btn:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(37,99,235,0.08)}
+
+/* Feature grid in hero */
+.feature-grid{display:grid;grid-template-columns:repeat(1,1fr);gap:0.75rem}
+.feature-card{background:linear-gradient(180deg,rgba(37,99,235,0.03),transparent);border-radius:12px;padding:0.9rem;display:flex;flex-direction:column;gap:0.6rem}
+.feature-card .f-title{font-weight:800;margin-top:2px}
+.feature-card .f-desc{font-size:0.95rem;color:var(--muted)}
+
+@media(min-width:720px){ .feature-grid{grid-template-columns:repeat(2,1fr)} }
+@media(min-width:980px){ .feature-grid{grid-template-columns:repeat(3,1fr)} }
+
+/* Landing hero layout */
+.hero-grid{display:grid;grid-template-columns:1fr;gap:1rem;align-items:center}
+.hero-copy h1{font-size:2.1rem;margin:0;color:var(--text);line-height:1.05}
+.hero-copy .lead{margin-top:0.6rem}
+.hero-illustration{display:flex;align-items:center;justify-content:center;padding:0.6rem}
+.feature-pill{background:linear-gradient(90deg, rgba(124,92,255,0.06), rgba(255,107,107,0.03));padding:0.35rem 0.6rem;border-radius:999px;font-weight:700;color:var(--accent);font-size:0.9rem}
+
+/* Home page CTA grid refinement */
+.card.feature-cta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.feature-card{transition:transform .18s,box-shadow .18s;border-left:4px solid transparent}
+.feature-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(15,23,42,0.08);border-left-color:var(--accent-2)}
+
+/* Bigger hero CTAs */
+.hero .cta-group .btn.primary{padding:0.9rem 1.4rem;font-size:1.02rem}
+.hero .cta-group .btn.ghost{padding:0.85rem 1.25rem}
+
+/* Polished feature cards on landing */
+.card a.feature-card{background:linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.6));border-radius:12px;padding:1rem;border:1px solid rgba(12,22,45,0.04);color:inherit}
+.card a.feature-card .f-title{color:var(--accent-2)}
+
+/* Tighter hero layout on large screens */
+@media(min-width:900px){
+	.hero-grid{grid-template-columns:48% 52%}
+	.hero-copy h1{font-size:2.6rem}
+}
+
+@media(min-width:900px){
+	.hero-grid{grid-template-columns:52% 48%}
+	.hero-copy h1{font-size:2.4rem}
+}
+
+/* small UI polish for listings and buttons */
+.btn{transition:all .18s cubic-bezier(.2,.9,.2,1)}
+.btn:active{transform:translateY(1px)}
+.tx-item{display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0}
+
+.btn{box-shadow:none}
+
+/* primary and ghost buttons */
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;border:none;padding:0.72rem 1.15rem;border-radius:12px;font-weight:800}
+.btn.ghost{background:transparent;border:1px solid rgba(12,22,45,0.06);color:var(--text);padding:0.6rem 1rem;border-radius:10px}
+
+/* link underline micro interaction */
+.link-underline{position:relative;color:var(--accent);text-decoration:none}
+.link-underline::after{content:'';position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent-2));bottom:-3px;transform:scaleX(0);transform-origin:left;transition:transform .22s}
+.link-underline:hover::after{transform:scaleX(1)}
+
+/* Hero */
+.hero h2{margin:0 0 0.5rem 0;font-size:1.6rem}
+.muted{color:var(--muted);font-size:0.95rem}
+
+/* Stats */
+.stats{display:flex;gap:1rem;margin-bottom:1rem}
+.stat{flex:1;text-align:center;padding:0.8rem;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.4));border:1px solid rgba(12,22,45,0.03)}
+.stat .label{color:var(--muted);font-weight:700}
+.stat .value{font-size:1.4rem;font-weight:800;margin-top:0.25rem}
+
+.actions{margin-bottom:1rem}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;border:none;padding:0.65rem 1.1rem;border-radius:12px;cursor:pointer;font-weight:800}
+.btn.secondary{background:transparent;color:var(--accent);border:1px solid rgba(124,92,255,0.12);padding:0.6rem 1rem;border-radius:10px}
+
+/* Transactions list */
+.transactions ul{list-style:none;padding:0;margin:0}
+.transactions li{padding:0.85rem 0;border-bottom:1px solid rgba(12,22,45,0.04);display:flex;justify-content:space-between;align-items:center}
+.tx-left{display:flex;flex-direction:column}
+.tx-cat{font-weight:700}
+.tx-desc{color:var(--muted);font-size:0.95rem}
+
+.site-footer{padding:1.5rem 0;text-align:center;color:var(--muted);font-size:0.95rem}
+
+/* Auth pages */
+.auth-wrapper{display:flex;min-height:70vh;align-items:center;justify-content:center;padding:2rem}
+.auth-card{width:100%;max-width:520px;background:var(--panel);border-radius:14px;padding:2rem;box-shadow:0 14px 40px rgba(2,6,23,0.06)}
+.auth-logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;margin-bottom:1rem;font-size:1.1rem}
+.auth-card h2{margin:0 0 0.5rem 0}
+.form-group{margin-top:0.85rem}
+.form-group label{display:block;font-weight:700;margin-bottom:0.45rem}
+.form-group input{width:100%;padding:0.8rem 1rem;border-radius:12px;border:1px solid rgba(12,22,45,0.06);background:transparent;font-size:1rem}
+.form-actions{display:flex;align-items:center;gap:0.6rem;margin-top:1rem}
+.form-note{margin-top:0.75rem;color:var(--muted)}
+
+/* Small screens */
+@media(max-width:900px){
+	.container{padding:0.9rem}
+	.site-header nav a{display:none}
+	.mobile-hide{display:none}
+}
+
+@media(max-width:640px){
+	.container{padding:0.75rem}
+	.auth-wrapper{padding:1rem}
+	.feature-grid{grid-template-columns:1fr}
+}
+
+/* -- Additional UI enhancements: inputs, buttons, subtle elevations and spacing -- */
+input:focus, textarea:focus, select:focus{
+  outline: none;
+  box-shadow:0 8px 30px rgba(6,182,212,0.08);
+  border-color:rgba(6,182,212,0.9);
+}
+
+.btn{display:inline-flex;align-items:center;gap:0.6rem;justify-content:center}
+.btn svg{height:1rem;width:1rem;opacity:0.95}
+
+.btn.primary{padding:0.7rem 1.25rem;border-radius:12px;font-size:0.98rem}
+.btn.primary:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(59,130,246,0.12)}
+.btn.ghost:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(12,22,45,0.06)}
+
+/* subtle card header style */
+.card .card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.6rem}
+.card .card-title{font-weight:800;font-size:1.05rem}
+.card .card-sub{color:var(--muted);font-size:0.95rem}
+
+/* form helpers */
+.form-row{display:flex;gap:0.8rem;flex-wrap:wrap}
+.form-control{flex:1;min-width:180px}
+.help-text{font-size:0.9rem;color:var(--muted);margin-top:0.25rem}
+
+/* improved table styling for reports */
+table.report-table{width:100%;border-collapse:collapse}
+table.report-table th, table.report-table td{padding:12px;border-bottom:1px solid rgba(12,22,45,0.04);text-align:left}
+table.report-table tr:hover td{background:linear-gradient(90deg, rgba(99,102,241,0.02), transparent)}
+
+/* gentle page container spacing */
+.page{padding:1.4rem 0}
+.wide{max-width:1280px;margin:0 auto}
+
+/* micro-interaction for nav links */
+.site-header nav a{transition:transform .18s,box-shadow .18s}
+.site-header nav a:active{transform:translateY(1px)}
+
+/* make footer lower-contrast on large screens */
+@media(min-width:900px){.site-footer{opacity:0.9}}
+
+/* Button variants, sizes and accessibility */
+:root{
+	--btn-radius:12px;
+	--btn-transition:all .18s cubic-bezier(.2,.9,.2,1);
+	--accent-700: #0ea5b7;
+	--accent-600: #06b6d4;
+}
+
+.btn{position:relative;display:inline-flex;align-items:center;gap:0.6rem;border-radius:var(--btn-radius);cursor:pointer;transition:var(--btn-transition);user-select:none}
+.btn:focus{outline:none}
+.btn:focus-visible{box-shadow:0 6px 26px rgba(6,182,212,0.16);transform:translateY(-2px)}
+
+/* sizes */
+.btn-sm{padding:0.4rem 0.75rem;font-size:0.88rem;border-radius:10px}
+.btn-lg{padding:0.9rem 1.5rem;font-size:1rem;border-radius:14px}
+
+/* primary / subtle / outline / danger */
+.btn.primary{background:linear-gradient(90deg,var(--accent-600),var(--accent-2));color:#fff;border:none}
+.btn.primary:active{transform:translateY(1px)}
+.btn.subtle{background:linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.5));border:1px solid rgba(12,22,45,0.04);color:var(--text)}
+.btn.outline{background:transparent;border:1px solid rgba(12,22,45,0.08);color:var(--text)}
+.btn.danger{background:linear-gradient(90deg,#ef4444,#f97316);color:#fff}
+
+/* disabled */
+.btn[disabled],.btn.disabled{opacity:0.52;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* icon-only buttons */
+.btn.icon{padding:0.5rem;border-radius:10px;width:40px;height:40px;justify-content:center}
+
+/* small ripple effect on press (CSS-only) */
+.btn--ripple{overflow:hidden}
+.btn--ripple::after{content:'';position:absolute;border-radius:50%;transform:scale(0);opacity:0;pointer-events:none}
+.btn--ripple:active::after{width:220px;height:220px;background:rgba(255,255,255,0.12);left:50%;top:50%;transform:translate(-50%,-50%) scale(1);opacity:1;transition:transform .36s cubic-bezier(.2,.8,.2,1),opacity .36s}
+
+/* subtle upgrade to headings and spacing */
+h1,h2,h3{letter-spacing:0.2px}
+.small-muted{color:var(--muted);font-size:0.92rem}
+
+
+/* live-reload test: $(date) */

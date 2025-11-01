@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BudgetBuddy — Smart Budget Planner</title>
+  <link rel="stylesheet" href="styles.css?v=2" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <div class="brand"><div class="logo">B</div><h1>BudgetBuddy</h1></div>
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="insights.html">Smart Budget Planner</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card planner-card">
+        <div class="planner-grid">
+          <div class="planner-form">
+            <h2>Smart Budget Planner</h2>
+            <p class="muted">Enter your monthly income and desired savings goal to get a suggested budget breakdown.</p>
+
+            <div class="input-row">
+              <div class="input-group">
+                <label for="income">Monthly Income</label>
+                <input id="income" type="number" min="0" step="0.01" placeholder="e.g. 50000" />
+              </div>
+              <div class="input-group">
+                <label for="savings">Savings Goal (monthly)</label>
+                <input id="savings" type="number" min="0" step="0.01" placeholder="e.g. 12500" />
+              </div>
+            </div>
+
+            <div class="form-actions" style="margin-top:1rem">
+              <button id="generate-plan" class="btn">Generate My Budget Plan</button>
+              <button id="clear-plan" class="btn btn-secondary">Clear</button>
+            </div>
+          </div>
+
+          <div class="planner-output">
+            <h3>Recommended Budget</h3>
+            <div id="plan-results" class="plan-results">Enter values and click <strong>Generate My Budget Plan</strong> to see a suggested distribution.</div>
+
+            <h4 style="margin-top:1rem">Tips</h4>
+            <div id="plan-tip" class="tip-box">Practical tips will appear here after generating a plan.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="insights.js"></script>
+  </body>
+</html>
